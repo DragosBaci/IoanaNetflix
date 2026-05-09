@@ -1,0 +1,146 @@
+.hero {
+  position: relative;
+  width: 100%;
+  height: 90vh;
+  min-height: 500px;
+  overflow: hidden;
+}
+
+/* ── Background image ──────────────────────────────────── */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-color: #1a1a2e;
+  background-image:
+    radial-gradient(ellipse at 70% 40%, rgba(99, 32, 80, 0.5) 0%, transparent 60%),
+    radial-gradient(ellipse at 30% 60%, rgba(22, 33, 62, 0.8) 0%, transparent 60%);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Replace .hero-bg with your own image:
+   background-image: url('/hero-bg.jpg'); */
+
+/* ── Gradients ─────────────────────────────────────────── */
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(20,20,20,0.85) 35%, transparent 70%),
+    linear-gradient(to top, #141414 0%, transparent 30%);
+}
+
+/* ── Content ───────────────────────────────────────────── */
+.hero-content {
+  position: absolute;
+  bottom: 22%;
+  left: 60px;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hero-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-badge-n {
+  background: #e50914;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 2px;
+  line-height: 1;
+}
+
+.hero-badge-label {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 4px;
+}
+
+.hero-title {
+  color: #fff;
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1px;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+}
+
+.hero-desc {
+  color: #e5e5e5;
+  font-size: 16px;
+  line-height: 1.5;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+  max-width: 400px;
+}
+
+/* ── Buttons ───────────────────────────────────────────── */
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.hero-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 26px;
+  font-size: 17px;
+  font-weight: 600;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.hero-btn:hover {
+  opacity: 0.85;
+}
+
+.hero-btn--play {
+  background: #fff;
+  color: #000;
+}
+
+.hero-btn--info {
+  background: rgba(109, 109, 110, 0.7);
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: 60vh;
+    min-height: 320px;
+  }
+
+  .hero-content {
+    left: 20px;
+    right: 20px;
+    bottom: 14%;
+    max-width: 100%;
+  }
+
+  .hero-badge-label {
+    font-size: 11px;
+  }
+
+  .hero-title {
+    font-size: 36px;
+  }
+
+  .hero-desc {
+    display: none;
+  }
+
+  .hero-btn {
+    font-size: 14px;
+    padding: 9px 20px;
+  }
+}

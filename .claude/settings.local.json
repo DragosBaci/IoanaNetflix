@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create *)",
+      "Bash(yt-dlp -f \"bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]\" --merge-output-format mp4 -o \"/Users/dragosbaci/Desktop/NetflixClone/public/netflix-intro.mp4\" \"https://www.youtube.com/watch?v=voz3qCTNNPU\")",
+      "Bash(yt-dlp -f \"bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]\" --merge-output-format mp4 -o \"/Users/dragosbaci/Desktop/NetflixClone/public/netflix-intro.mp4\" \"https://www.youtube.com/watch?v=0wlln4S_F_c\")",
+      "Bash(yt-dlp --no-playlist -f \"bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]\" --merge-output-format mp4 -o \"/Users/dragosbaci/Desktop/NetflixClone/public/netflix-intro.mp4\" \"ytsearch1:netflix intro ta dum original\")",
+      "Bash(ffmpeg -i /Users/dragosbaci/Desktop/NetflixClone/public/netflix-intro.f397.mp4 -i /Users/dragosbaci/Desktop/NetflixClone/public/netflix-intro.f140.m4a -c:v copy -c:a aac /Users/dragosbaci/Desktop/NetflixClone/public/netflix-intro.mp4 -y)"
+    ]
+  }
+}

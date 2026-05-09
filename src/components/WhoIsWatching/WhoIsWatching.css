@@ -1,0 +1,211 @@
+/* ── Entrance keyframes ──────────────────────────────────── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Page ────────────────────────────────────────────────── */
+.who-page {
+  min-height: 100vh;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  animation: fade-in 0.4s ease both;
+}
+
+/* ── Netflix logo ────────────────────────────────────────── */
+.who-netflix-logo {
+  position: absolute;
+  top: 28px;
+  left: 48px;
+  color: #e50914;
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  opacity: 0;
+  animation: fade-in 0.4s ease 0.1s both;
+  user-select: none;
+}
+
+/* ── Center block ────────────────────────────────────────── */
+.who-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+/* ── Title ───────────────────────────────────────────────── */
+.who-title {
+  color: #fff;
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  opacity: 0;
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+/* ── Profile grid ────────────────────────────────────────── */
+.profiles-grid {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.profile-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  opacity: 0;
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(0.25s + var(--i) * 0.08s);
+}
+
+/* ── Avatar ──────────────────────────────────────────────── */
+.avatar-wrap {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: var(--avatar-color, #333);
+  border: 3px solid transparent;
+  transform: scale(1);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.profile-item:hover .avatar-wrap {
+  border-color: #fff;
+  transform: scale(1.06);
+}
+
+.profile-item:active .avatar-wrap {
+  transform: scale(0.96);
+  transition-duration: 0.08s;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Profile name ────────────────────────────────────────── */
+.profile-name {
+  color: #808080;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  transition: color 0.15s ease;
+}
+
+.profile-item:hover .profile-name {
+  color: #fff;
+}
+
+/* ── Locked profiles ─────────────────────────────────────── */
+.profile-item--locked {
+  cursor: default;
+}
+
+.profile-item--locked .avatar-wrap {
+  filter: brightness(0.6);
+}
+
+.profile-item--locked:hover .avatar-wrap {
+  border-color: #555;
+  transform: scale(1);
+  filter: brightness(0.6);
+}
+
+.profile-item--locked .profile-name {
+  color: #555;
+}
+
+.profile-item--locked:hover .profile-name {
+  color: #555;
+}
+
+.avatar-locked {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  /* sits above the dimmed avatar */
+  filter: brightness(2.2);
+}
+
+.locked-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.locked-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  padding: 4px 10px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+/* ── Manage Profiles button ──────────────────────────────── */
+.manage-btn {
+  background: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  padding: 11px 28px;
+  cursor: pointer;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.manage-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .who-title {
+    font-size: 32px;
+  }
+
+  .avatar-wrap {
+    width: 130px;
+    height: 130px;
+  }
+
+  .who-netflix-logo {
+    top: 20px;
+    left: 20px;
+  }
+
+  .who-netflix-logo svg {
+    width: 80px;
+  }
+}

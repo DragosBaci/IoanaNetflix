@@ -1,0 +1,49 @@
+.home {
+  background: #141414;
+  min-height: 100vh;
+}
+
+.home-rows {
+  padding-top: 24px;
+  padding-bottom: 60px;
+}
+
+/* ── Empty month state ─────────────────────────────────── */
+.empty-month {
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.empty-month-title {
+  color: #e5e5e5;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.empty-month-sub {
+  color: #808080;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.empty-month-sub code {
+  color: #b3b3b3;
+  background: rgba(255,255,255,0.08);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .home-rows {
+    padding-top: 0;
+    padding-bottom: 80px;
+  }
+
+  .empty-month {
+    padding: 40px 20px;
+  }
+}

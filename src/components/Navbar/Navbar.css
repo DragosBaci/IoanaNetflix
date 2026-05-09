@@ -1,0 +1,182 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;
+  height: 68px;
+  background: transparent;
+  transition: background 0.4s ease;
+}
+
+.navbar--scrolled {
+  background: #141414;
+}
+
+/* ── Left ──────────────────────────────────────────────── */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.navbar-logo {
+  color: #e50914;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  cursor: pointer;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.navbar-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.navbar-links li {
+  color: #e5e5e5;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.15s ease;
+  white-space: nowrap;
+}
+
+.navbar-links li:hover,
+.navbar-links li.active {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ── Right ─────────────────────────────────────────────── */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar-icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  opacity: 0.85;
+  transition: opacity 0.15s ease;
+}
+
+.navbar-icon-btn:hover {
+  opacity: 1;
+}
+
+.navbar-kids {
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.15s ease;
+}
+
+.navbar-kids:hover {
+  opacity: 1;
+}
+
+.navbar-profile {
+  position: relative;
+}
+
+.navbar-profile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.navbar-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #333;
+}
+
+.navbar-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.navbar-chevron {
+  opacity: 0.8;
+  transition: transform 0.2s ease;
+}
+
+.navbar-chevron--open {
+  transform: rotate(180deg);
+}
+
+/* ── Profile dropdown ──────────────────────────────────── */
+.navbar-dropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  min-width: 180px;
+  background: rgba(20, 20, 20, 0.97);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 4px;
+  padding: 8px 0;
+  animation: dropdown-in 0.15s ease both;
+}
+
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.navbar-dropdown-name {
+  color: #e5e5e5;
+  font-size: 13px;
+  padding: 8px 16px;
+}
+
+.navbar-dropdown-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.15);
+  margin: 6px 0;
+}
+
+.navbar-dropdown-item {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  color: #e5e5e5;
+  font-size: 13px;
+  text-align: left;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.navbar-dropdown-item:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 0 24px;
+  }
+
+  .navbar-links {
+    display: none;
+  }
+}
