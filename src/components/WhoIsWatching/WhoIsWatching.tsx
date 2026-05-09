@@ -1,35 +1,18 @@
 import React from 'react'
+import type { ProfileConfig } from '../../types/profile'
 import './WhoIsWatching.css'
 
-interface Profile {
-  id: string
-  name: string
-  avatar: string
-  color: string
-  locked?: boolean
-}
-
-const profiles: Profile[] = [
-  { id: '1month',  name: '1 month',  avatar: '/avatars/1month.jpg',  color: '#e50914' },
-  { id: '2months', name: '2 months', avatar: '/avatars/2months.jpg', color: '#2b7de1' },
-  { id: '3months', name: '3 months', avatar: '/avatars/3months.jpg', color: '#2d8a4e', locked: true },
-  { id: '4months', name: '4 months', avatar: '/avatars/4months.jpg', color: '#8b44ac', locked: true },
-]
-
 interface WhoIsWatchingProps {
-  onSelect: (profile: Profile) => void
+  profiles: ProfileConfig[]
+  onSelect: (profile: ProfileConfig) => void
+  onManage: () => void
 }
 
-export default function WhoIsWatching({ onSelect }: WhoIsWatchingProps) {
+export default function WhoIsWatching({ profiles, onSelect, onManage }: WhoIsWatchingProps) {
   return (
     <div className="who-page">
+      <div className="who-netflix-logo" aria-label="Netflix">NETFLIX</div>
 
-      {/* Top-left Netflix logo */}
-      <div className="who-netflix-logo" aria-label="Netflix">
-        NETFLIX
-      </div>
-
-      {/* Center content */}
       <div className="who-center">
         <h1 className="who-title">Who's watching?</h1>
 
@@ -45,13 +28,14 @@ export default function WhoIsWatching({ onSelect }: WhoIsWatchingProps) {
                 className="avatar-wrap"
                 style={{ '--avatar-color': profile.color } as React.CSSProperties}
               >
-                <img
-                  className="avatar-img"
-                  src={profile.avatar}
-                  alt={profile.name}
-                  onError={e => { e.currentTarget.style.display = 'none' }}
-                />
-
+                {profile.coverUrl && (
+                  <img
+                    className="avatar-img"
+                    src={profile.coverUrl}
+                    alt={profile.label}
+                    onError={e => { e.currentTarget.style.display = 'none' }}
+                  />
+                )}
                 {profile.locked && (
                   <div className="avatar-locked">
                     <span className="locked-icon">🔒</span>
@@ -59,12 +43,12 @@ export default function WhoIsWatching({ onSelect }: WhoIsWatchingProps) {
                   </div>
                 )}
               </div>
-              <span className="profile-name">{profile.name}</span>
+              <span className="profile-name">{profile.label}</span>
             </li>
           ))}
         </ul>
 
-        <button className="manage-btn">Manage Profiles</button>
+        <button className="manage-btn" onClick={onManage}>Manage Profiles</button>
       </div>
     </div>
   )

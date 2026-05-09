@@ -3,13 +3,11 @@ import Navbar from '../../components/Navbar/Navbar'
 import Hero from '../../components/Hero/Hero'
 import ContentRow from '../../components/ContentRow/ContentRow'
 import Lightbox from '../../components/Lightbox/Lightbox'
-import { getMonth, buildPhotoCards, getCoverImage } from '../../config/months'
+import type { ProfileConfig } from '../../types/profile'
 import './Home.css'
 
 interface HomeProps {
-  profileId: string
-  avatarSrc: string
-  avatarName: string
+  profile: ProfileConfig
   onSwitchProfile: () => void
 }
 
@@ -35,12 +33,10 @@ interface LightboxState {
   autoPlay: boolean
 }
 
-export default function Home({ profileId, avatarSrc, avatarName, onSwitchProfile }: HomeProps) {
-  const month = getMonth(profileId)
-  const photos = month ? buildPhotoCards(month) : []
-  const heroImage = month ? getCoverImage(month) : undefined
-  const rows = chunkPhotos(photos, CHUNK_SIZE)
-  const allImages = photos.map(p => p.image)
+export default function Home({ profile, onSwitchProfile }: HomeProps) {
+  const cards = profile.photos.map(p => ({ id: p.id, title: p.id, image: p.url }))
+  const rows = chunkPhotos(cards, CHUNK_SIZE)
+  const allImages = profile.photos.map(p => p.url)
 
   const [lightbox, setLightbox] = useState<LightboxState | null>(null)
 
@@ -49,14 +45,18 @@ export default function Home({ profileId, avatarSrc, avatarName, onSwitchProfile
 
   return (
     <div className="home">
-      <Navbar avatarSrc={avatarSrc} avatarName={avatarName} onSwitchProfile={onSwitchProfile} />
+      <Navbar
+        avatarSrc={profile.coverUrl ?? ''}
+        avatarName={profile.label}
+        onSwitchProfile={onSwitchProfile}
+      />
       <Hero
-        backgroundImage={heroImage}
-        monthLabel={month?.label}
+        backgroundImage={profile.coverUrl}
+        monthLabel={profile.label}
         onPlay={() => openAt(0, true)}
       />
       <div className="home-rows">
-        {photos.length > 0 ? (
+        {cards.length > 0 ? (
           rows.map((chunk, rowIdx) => (
             <ContentRow
               key={rowIdx}
@@ -67,9 +67,9 @@ export default function Home({ profileId, avatarSrc, avatarName, onSwitchProfile
           ))
         ) : (
           <div className="empty-month">
-            <p className="empty-month-title">{month?.label ?? 'This month'}</p>
+            <p className="empty-month-title">{profile.label}</p>
             <p className="empty-month-sub">
-              Drop your photos into <code>public/{month?.folder}/</code> and they'll appear here.
+              Upload photos from the Manage Profiles page to see them here.
             </p>
           </div>
         )}
